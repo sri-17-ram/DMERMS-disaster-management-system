@@ -1,0 +1,93 @@
+.ai-assistant-container {
+  padding: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.ai-actions-panel {
+  background: var(--bg-panel);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.ai-actions-panel .input-group input {
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-main);
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ai-chat-panel {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.ai-chat-panel textarea {
+  flex: 1;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  resize: vertical;
+}
+
+.ai-response-panel {
+  background: var(--bg-panel);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.response-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.response-header h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.response-header .btn-sm {
+  padding: 4px 12px;
+  font-size: 12px;
+  margin-left: 8px;
+}
+
+.response-content {
+  padding: 20px;
+  min-height: 200px;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.loading-indicator {
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent-blue);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

@@ -1,0 +1,96 @@
+services:
+
+  database:
+    image: mysql:8.0
+    container_name: dmerms_db
+    restart: always
+
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+
+    ports:
+      - "3307:3306"
+
+    volumes:
+      - db_data:/var/lib/mysql
+
+    healthcheck:
+      test: ["CMD","mysqladmin","ping","-h","localhost"]
+      interval: 10s
+      retries: 5
+
+  backend:
+
+    build:
+      context: ./backend
+
+    container_name: dmerms_backend
+
+    restart: always
+
+    depends_on:
+      database:
+        condition: service_healthy
+
+    environment:
+
+      SPRING_PROFILES_ACTIVE: prod
+
+      SPRING_DATASOURCE_URL: "jdbc:mysql://database:3306/${DB_NAME}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+      SERVER_PORT: "8080"
+
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+
+      JWT_SECRET: ${JWT_SECRET}
+
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+
+      OPENWEATHER_API_KEY: ${OPENWEATHER_API_KEY}
+
+      MAIL_HOST: ${MAIL_HOST}
+      MAIL_PORT: "${MAIL_PORT}"
+      MAIL_USERNAME: ${MAIL_USERNAME}
+      MAIL_PASSWORD: ${MAIL_PASSWORD}
+
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS}
+      ONESIGNAL_APP_ID: ${ONESIGNAL_APP_ID}
+      ONESIGNAL_API_KEY: ${ONESIGNAL_API_KEY}
+
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+
+    ports:
+      - "8080:8080"
+
+    volumes:
+      - logs_data:/app/logs
+      - uploads_data:/app/uploads
+
+  frontend:
+
+    build:
+      context: ./frontend
+
+    container_name: dmerms_frontend
+
+    restart: always
+
+    depends_on:
+      - backend
+
+    ports:
+      - "80:80"
+
+volumes:
+
+  db_data:
+
+  logs_data:
+
+  uploads_data:

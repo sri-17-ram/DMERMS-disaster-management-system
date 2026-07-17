@@ -1,0 +1,64 @@
+.notification-center-container {
+  padding: 24px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.notification-filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.notification-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.notification-item {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+  transition: opacity 0.2s;
+}
+
+.notification-item.unread {
+  border-left: 4px solid var(--accent-blue);
+  background: rgba(0, 122, 255, 0.05);
+}
+
+.notification-item.read {
+  opacity: 0.7;
+}
+
+.notification-content h4 {
+  margin: 0 0 8px 0;
+  color: var(--text-primary);
+  font-size: 16px;
+}
+
+.notification-content p {
+  margin: 0 0 8px 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.notification-content small {
+  color: var(--text-muted);
+}
+
+.notification-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.text-danger {
+  color: #ff3b30;
+}

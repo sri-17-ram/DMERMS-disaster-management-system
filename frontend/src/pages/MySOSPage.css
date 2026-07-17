@@ -1,0 +1,57 @@
+.my-sos-container {
+  padding: 24px;
+}
+
+.sos-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.sos-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.sos-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+
+.sos-card-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--text-primary);
+}
+
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.status-pending { background: #ffebee; color: #c62828; }
+.status-assigned { background: #fff3e0; color: #ef6c00; }
+.status-in_progress { background: #e3f2fd; color: #1565c0; }
+.status-resolved { background: #e8f5e9; color: #2e7d32; }
+.status-cancelled { background: #eeeeee; color: #616161; }
+
+.priority-critical { color: #d32f2f; font-weight: bold; }
+.priority-high { color: #f57c00; font-weight: bold; }
+.priority-medium { color: #fbc02d; font-weight: bold; }
+.priority-low { color: #388e3c; font-weight: bold; }
+
+.sos-card-body p {
+  margin: 8px 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline - DMERMS</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        h1 { font-size: 2rem; color: #ff3b30; }
+        p { font-size: 1rem; color: #94a3b8; }
+        .btn {
+            background: #2563eb; color: white; border: none; padding: 10px 20px;
+            border-radius: 6px; cursor: pointer; margin-top: 20px;
+            font-weight: bold; font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>⚠️ Offline Mode</h1>
+        <p>You have lost connection. PWA offline cache will serve available pages.</p>
+        <button class="btn" onclick="window.location.reload()">Retry</button>
+    </div>
+</body>
+</html>
