@@ -11,9 +11,13 @@ import { formatDate } from '../utils/helpers';
 const emptyForm = { operationName: '', notes: '' };
 
 const RescueOperationsPage = () => {
-  const { data: operations, loading, refetch } = useFetch(() => operationService.getAll());
-  const { data: disasters } = useFetch(() => disasterService.getAll());
-  const { data: teams } = useFetch(() => teamService.getAll());
+  const { data: rawOps, loading, refetch } = useFetch(() => operationService.getAll());
+  const { data: rawDisasters } = useFetch(() => disasterService.getAll());
+  const { data: rawTeams } = useFetch(() => teamService.getAll());
+
+  const operations = Array.isArray(rawOps) ? rawOps : (rawOps?.data || []);
+  const disasters = Array.isArray(rawDisasters) ? rawDisasters : (rawDisasters?.data || []);
+  const teams = Array.isArray(rawTeams) ? rawTeams : (rawTeams?.data || []);
   const [modal, setModal] = useState(false);
   const [outcomeModal, setOutcomeModal] = useState(false);
   const [form, setForm] = useState(emptyForm);

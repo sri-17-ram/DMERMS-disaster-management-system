@@ -36,8 +36,8 @@ public class ReportService {
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         if (photo != null && !photo.isEmpty()) {
-            if (photo.getSize() > 10 * 1024 * 1024) {
-                throw new RuntimeException("File size exceeds 10MB limit");
+            if (photo.getSize() > 25 * 1024 * 1024) {
+                throw new RuntimeException("File size exceeds 25MB limit");
             }
             String contentType = photo.getContentType();
             if (contentType == null || (!contentType.equals("image/jpeg") && !contentType.equals("image/png") && !contentType.equals("image/webp"))) {
@@ -94,5 +94,18 @@ public class ReportService {
 
     public List<IncidentReport> getByDisaster(Long disasterId) {
         return reportRepository.findByDisasterId(disasterId);
+    }
+
+    public void delete(Long id, String userEmail) {
+        IncidentReport report = getById(id);
+        User user = userRepository.findByEmail(userEmail)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        if (User.Role.ADMIN != user.getRole() && !report.getReportedBy().getId().equals(user.getId())) {
+            throw new RuntimeException("Unauthorized to delete this report");
+        }
+
+        reportRepository.delete(report);
+        auditLogService.log("REPORT_DELETED", user.getId(), "IncidentReport", id, "Report deleted");
     }
 }

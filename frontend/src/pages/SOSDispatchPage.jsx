@@ -3,6 +3,7 @@ import { toast } from 'react-toastify';
 import api from '../services/axiosInstance';
 import { useWebSocket } from '../context/WebSocketContext';
 import Modal from '../components/Modal';
+import IncidentPhoto from '../components/IncidentPhoto';
 import './SOSDispatchPage.css';
 
 const SOSDispatchPage = () => {
@@ -101,14 +102,11 @@ const SOSDispatchPage = () => {
                   <td>{sos.phoneNumber}</td>
                   <td>{sos.emergencyType}</td>
                   <td>
-                    {sos.photoPath ? (
-                      <img 
-                        src={`http://localhost:8080/${sos.photoPath}`} 
-                        alt="SOS" 
-                        style={{ width: 80, height: 80, objectFit: 'cover', borderRadius: 4, cursor: 'pointer', border: '1px solid var(--border)' }} 
-                        onClick={() => { setSelectedPhoto(`http://localhost:8080/${sos.photoPath}`); setPhotoModal(true); }}
-                      />
-                    ) : <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>No Photo Available</span>}
+                    <IncidentPhoto 
+                      photoPath={sos.photoPath} 
+                      style={{ width: 60, height: 60 }}
+                      onOpenModal={(url) => { setSelectedPhoto(url); setPhotoModal(true); }} 
+                    />
                   </td>
                   <td><span className={`priority-${sos.priority?.toLowerCase()}`}>{sos.priority}</span></td>
                   <td><span className={`status-badge status-${sos.status?.toLowerCase()}`}>{sos.status}</span></td>

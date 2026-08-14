@@ -1,20 +1,20 @@
 import axiosInstance from './axiosInstance';
 
 export const aiService = {
-  getChatResponse: async (query) => {
+  getEmergencyIntelligence: async () => {
     try {
-      const response = await axiosInstance.post('/ai/chat', { message: query });
-      return { text: response.data.answer, timestamp: new Date() };
+      const response = await axiosInstance.get('/ai/emergency-intelligence');
+      return response.data?.data || response.data;
     } catch (error) {
-      console.error('AI Service Error:', error);
-      return { text: 'AI service unavailable. Please try again later.', timestamp: new Date() };
+      console.error('AI Emergency Intelligence Error:', error);
+      return null;
     }
   },
 
   getDecisionSupport: async (disasterLat, disasterLng) => {
     try {
       const response = await axiosInstance.post('/ai/decision-support', { lat: disasterLat, lng: disasterLng });
-      return response.data;
+      return response.data?.data || response.data;
     } catch (error) {
       console.error('Decision Support Error:', error);
       return {

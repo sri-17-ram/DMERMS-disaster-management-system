@@ -88,11 +88,6 @@ public class AIAssistantService {
         return callAi(prompt);
     }
 
-    public String answerEmergencyQuestion(String question) {
-        String prompt = "Answer the following emergency management question professionally and concisely: " + question;
-        return callAi(prompt);
-    }
-
     private String callAi(String prompt) {
         String apiKey = System.getenv("GEMINI_API_KEY");
         if (apiKey == null || apiKey.trim().isEmpty()) {

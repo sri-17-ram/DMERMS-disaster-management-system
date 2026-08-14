@@ -25,14 +25,14 @@ public class RateLimitFilter extends OncePerRequestFilter {
     private Bucket getGlobalBucket(String ip) {
         return globalBuckets.computeIfAbsent(ip, k ->
             Bucket.builder()
-                .addLimit(Bandwidth.classic(100, Refill.greedy(100, Duration.ofMinutes(1))))
+                .addLimit(Bandwidth.classic(1000, Refill.greedy(1000, Duration.ofMinutes(1))))
                 .build());
     }
 
     private Bucket getSosBucket(String ip) {
         return sosBuckets.computeIfAbsent(ip, k ->
             Bucket.builder()
-                .addLimit(Bandwidth.classic(5, Refill.greedy(5, Duration.ofMinutes(1))))
+                .addLimit(Bandwidth.classic(20, Refill.greedy(20, Duration.ofMinutes(1))))
                 .build());
     }
 
@@ -47,10 +47,18 @@ public class RateLimitFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res, FilterChain chain)
             throws ServletException, IOException {
+        String path = req.getRequestURI();
+        
+        // Skip rate limiting for static assets, health checks, websockets, and swagger
+        if (path.startsWith("/uploads/") || path.startsWith("/actuator/") || path.startsWith("/ws/") || path.startsWith("/swagger-ui/")) {
+            chain.doFilter(req, res);
+            return;
+        }
+
         String clientIp = getClientIP(req);
         
         Bucket bucket;
-        if (req.getRequestURI().startsWith("/api/v1/sos")) {
+        if (path.startsWith("/api/v1/sos")) {
             bucket = getSosBucket(clientIp);
         } else {
             bucket = getGlobalBucket(clientIp);

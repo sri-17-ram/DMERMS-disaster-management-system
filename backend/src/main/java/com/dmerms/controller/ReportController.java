@@ -41,8 +41,23 @@ public class ReportController {
         return ResponseEntity.ok(reportService.submit(report, disasterId, userId, photo));
     }
 
+    @PostMapping(consumes = {"application/json"})
+    public ResponseEntity<IncidentReport> submitJson(@Valid @RequestBody IncidentReport report,
+                                                      @RequestParam("disasterId") Long disasterId,
+                                                      Authentication auth) {
+        Long userId = userRepository.findByEmail(auth.getName())
+                .orElseThrow().getId();
+        return ResponseEntity.ok(reportService.submit(report, disasterId, userId, null));
+    }
+
     @PutMapping("/{id}/verify")
     public ResponseEntity<IncidentReport> verify(@PathVariable Long id) {
         return ResponseEntity.ok(reportService.verify(id));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id, Authentication auth) {
+        reportService.delete(id, auth.getName());
+        return ResponseEntity.noContent().build();
     }
 }

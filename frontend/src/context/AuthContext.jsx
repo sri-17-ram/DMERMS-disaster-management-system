@@ -45,7 +45,7 @@ export const AuthProvider = ({ children }) => {
     const initOneSignal = async () => {
         try {
             await OneSignal.init({
-                appId: process.env.REACT_APP_ONESIGNAL_APP_ID,
+                appId: process.env.REACT_APP_ONESIGNAL_APP_ID || "f3df5677-71d8-4eb4-b91a-30715a4d37fa",
                 allowLocalhostAsSecureOrigin: true
             });
             await OneSignal.Slidedown.promptPush();

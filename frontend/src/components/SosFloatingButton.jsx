@@ -55,9 +55,7 @@ const SosFloatingButton = () => {
             formData.append('photo', photoFile);
           }
 
-          await axiosInstance.post('/sos', formData, {
-            headers: { 'Content-Type': 'multipart/form-data' }
-          });
+          await axiosInstance.post('/sos', formData);
           toast.success('🚨 SOS Broadcast Sent Successfully. Help is on the way.');
           setOpen(false);
           setPhotoFile(null);

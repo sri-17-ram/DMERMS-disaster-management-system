@@ -17,7 +17,6 @@ public class AuthRequest {
     private String email;
 
     @NotBlank(message = "Password is required")
-    @Pattern(regexp = "^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)(?=.*[!@#$%^&*()_+\\-=?.,:;<>\\[\\]{}])[A-Za-z\\d!@#$%^&*()_+\\-=?.,:;<>\\[\\]{}]{8,32}$", message = "Password must contain: 8–32 characters, one uppercase letter, one lowercase letter, one number, and one special character")
     private String password;
 
     private User.Role role;

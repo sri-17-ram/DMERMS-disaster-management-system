@@ -8,6 +8,7 @@ import { useWebSocket } from '../context/WebSocketContext';
 import { useAuth } from '../context/AuthContext';
 import LiveActivityFeed from '../components/LiveActivityFeed';
 import WeatherPanel from '../components/WeatherPanel';
+import AIEmergencyIntelligenceCard from '../components/AIEmergencyIntelligenceCard';
 import { IconWave, IconShield, IconBox, IconBell, IconSettings, IconUsers, IconMap, IconCompass, IconFileText } from '../components/Icons';
 
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
@@ -216,6 +217,12 @@ const AdminDashboard = () => {
         ))}
       </div>
 
+      {['SUPER_ADMIN', 'ADMIN', 'DISTRICT_OFFICER', 'RESCUE_TEAM_COORDINATOR', 'RESCUE_TEAM', 'FIELD_AGENT'].includes(user?.role) && (
+        <div style={{ marginBottom: 24 }}>
+          <AIEmergencyIntelligenceCard />
+        </div>
+      )}
+
       <div style={{ marginBottom: 24 }}>
         {/* Active Operations Widget */}
         <LiveActivityFeed />
@@ -264,21 +271,6 @@ const AdminDashboard = () => {
             </div>
           )}
 
-          {['SUPER_ADMIN', 'ADMIN'].includes(user?.role) && (
-            <div className="glass-card animate-slide-up stagger-5" style={{ padding: 20, borderLeft: '4px solid #8B5CF6', background: 'linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9))' }}>
-              <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 12 }}>
-                <span style={{ fontSize: 18 }}>🧠</span>
-                <h3 style={{ fontSize: 14, textTransform: 'uppercase', color: '#C4B5FD', letterSpacing: 1, margin: 0 }}>Autonomous AI Insights</h3>
-              </div>
-              <p style={{ fontSize: 13, color: 'var(--text-primary)', lineHeight: 1.6, margin: '0 0 12px 0' }}>
-                <strong>Predictive Warning:</strong> High probability (87%) of imminent flooding in the Kerala basin within 24 hours based on upstream precipitation data.
-              </p>
-              <div style={{ display: 'flex', gap: 8 }}>
-                <button className="btn btn-sm" style={{ background: '#8B5CF6', color: 'white', border: 'none', fontSize: 11 }}>Deploy Rescue Team</button>
-                <button className="btn btn-sm btn-ghost" style={{ fontSize: 11 }}>View Telemetry</button>
-              </div>
-            </div>
-          )}
           
           {user?.role === 'CITIZEN' && (
             <div className="glass-card animate-slide-up stagger-5" style={{ padding: 20, borderLeft: '4px solid #10B981', background: 'var(--bg-panel)' }}>

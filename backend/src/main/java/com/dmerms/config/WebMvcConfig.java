@@ -12,17 +12,16 @@ public class WebMvcConfig implements WebMvcConfigurer {
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        exposeDirectory("uploads", registry);
-    }
-
-    private void exposeDirectory(String dirName, ResourceHandlerRegistry registry) {
-        Path uploadDir = Paths.get(dirName);
-        String uploadPath = uploadDir.toFile().getAbsolutePath();
-        if (dirName.startsWith("../")) {
-            dirName = dirName.replace("../", "");
+        Path uploadDir = Paths.get("uploads").toAbsolutePath();
+        String uploadPath = uploadDir.toString().replace("\\", "/");
+        if (!uploadPath.endsWith("/")) {
+            uploadPath += "/";
         }
-        
-        registry.addResourceHandler("/" + dirName + "/**")
-                .addResourceLocations("file:/" + uploadPath + "/");
+        if (!uploadPath.startsWith("/")) {
+            uploadPath = "/" + uploadPath;
+        }
+
+        registry.addResourceHandler("/uploads/**")
+                .addResourceLocations("file:" + uploadPath, "file:/app/uploads/", "file:uploads/");
     }
 }

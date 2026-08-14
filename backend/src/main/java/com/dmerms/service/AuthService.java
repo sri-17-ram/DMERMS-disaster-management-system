@@ -95,6 +95,9 @@ public class AuthService {
 
     @Transactional
     public Map<String, Object> register(AuthRequest request) {
+        if (request.getPassword() == null || !request.getPassword().matches("^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)(?=.*[!@#$%^&*()_+\\-=?.,:;<>\\[\\]{}])[A-Za-z\\d!@#$%^&*()_+\\-=?.,:;<>\\[\\]{}]{8,32}$")) {
+            throw new RuntimeException("Password must contain: 8–32 characters, one uppercase letter, one lowercase letter, one number, and one special character");
+        }
         if (userRepository.existsByEmail(request.getEmail())) {
             throw new RuntimeException("Email already registered");
         }

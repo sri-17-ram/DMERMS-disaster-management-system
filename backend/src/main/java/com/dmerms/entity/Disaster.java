@@ -1,5 +1,8 @@
 package com.dmerms.entity;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -23,6 +26,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Disaster {
 
     @Id
@@ -38,6 +42,7 @@ public class Disaster {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
+    @JsonAlias({"severity", "priority"})
     private Priority priority;
 
     @Column(nullable = false)
@@ -76,6 +81,37 @@ public class Disaster {
     @Column(name = "deleted_at")
     private LocalDateTime deletedAt;
 
+    @com.fasterxml.jackson.annotation.JsonProperty("severity")
+    public Priority getSeverity() {
+        return priority;
+    }
+
+    @com.fasterxml.jackson.annotation.JsonProperty("severity")
+    public void setSeverity(Object severity) {
+        if (severity != null) {
+            try {
+                this.priority = Priority.valueOf(severity.toString().toUpperCase());
+            } catch (Exception ignored) {}
+        }
+    }
+
+    @PrePersist
+    @PreUpdate
+    public void ensureDefaults() {
+        if (priority == null) {
+            priority = Priority.MEDIUM;
+        }
+        if (severityScore == null) {
+            if (priority == Priority.CRITICAL) severityScore = 10;
+            else if (priority == Priority.HIGH) severityScore = 8;
+            else if (priority == Priority.MEDIUM) severityScore = 5;
+            else severityScore = 2;
+        }
+        if (status == null) {
+            status = Status.ACTIVE;
+        }
+    }
+
     public enum DisasterType {
         FLOOD, EARTHQUAKE, FIRE, CYCLONE, OTHER
     }
@@ -85,6 +121,7 @@ public class Disaster {
     }
 
     public enum Status {
-        REPORTED, VERIFIED, ACTIVE, CONTAINED, RECOVERY, CLOSED
+        REPORTED, VERIFIED, ACTIVE, CONTAINED, RECOVERY, CLOSED, MONITORING, RESOLVED
     }
 }
+

@@ -123,6 +123,22 @@ public class DisasterService {
 
     // ── Write ────────────────────────────────────────────────────────────────
     public Disaster create(Disaster disaster, Long reportedById) {
+        if (disaster.getPriority() == null) {
+            disaster.setPriority(Disaster.Priority.MEDIUM);
+        }
+        if (disaster.getSeverityScore() == null) {
+            int score = switch (disaster.getPriority()) {
+                case CRITICAL -> 10;
+                case HIGH -> 8;
+                case MEDIUM -> 5;
+                case LOW -> 2;
+            };
+            disaster.setSeverityScore(score);
+        }
+        if (disaster.getStatus() == null) {
+            disaster.setStatus(Disaster.Status.ACTIVE);
+        }
+
         if (reportedById != null) {
             userRepository.findById(reportedById).ifPresent(disaster::setReportedBy);
         }
@@ -140,8 +156,8 @@ public class DisasterService {
         broadcastDisaster(saved);
         broadcastActivity(activity);
         
-        String title = "\uD83D\uDEA8 " + saved.getType() + " Alert";
-        String body = saved.getTitle() + " in " + saved.getDistrict();
+        String title = "🚨 " + saved.getType() + " Alert";
+        String body = saved.getTitle() + (saved.getDistrict() != null ? " in " + saved.getDistrict() : "");
         
         if (saved.getPriority() == Disaster.Priority.CRITICAL || saved.getPriority() == Disaster.Priority.HIGH) {
             oneSignalService.sendToAll(title, body, "/dashboard/disasters/" + saved.getId());
@@ -156,8 +172,12 @@ public class DisasterService {
         Disaster existing = getById(id);
         existing.setTitle(updated.getTitle());
         existing.setType(updated.getType());
-        existing.setPriority(updated.getPriority());
-        existing.setSeverityScore(updated.getSeverityScore());
+        if (updated.getPriority() != null) {
+            existing.setPriority(updated.getPriority());
+        }
+        if (updated.getSeverityScore() != null) {
+            existing.setSeverityScore(updated.getSeverityScore());
+        }
         existing.setLatitude(updated.getLatitude());
         existing.setLongitude(updated.getLongitude());
         existing.setDistrict(updated.getDistrict());

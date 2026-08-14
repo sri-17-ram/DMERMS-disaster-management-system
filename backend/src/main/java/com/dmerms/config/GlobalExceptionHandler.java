@@ -84,7 +84,8 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(org.springframework.http.converter.HttpMessageNotReadableException.class)
     public ResponseEntity<ApiResponse<Void>> handleHttpMessageNotReadable(org.springframework.http.converter.HttpMessageNotReadableException ex, HttpServletRequest req) {
         log.warn("HttpMessageNotReadableException [{}]: {}", req.getRequestURI(), ex.getMessage());
-        return error(HttpStatus.BAD_REQUEST, "Malformed JSON Request: Ensure the request body is valid JSON and matches the required structure.");
+        String detail = ex.getMostSpecificCause() != null ? ex.getMostSpecificCause().getMessage() : ex.getMessage();
+        return error(HttpStatus.BAD_REQUEST, "Malformed JSON Request: " + detail);
     }
 
     @ExceptionHandler(RuntimeException.class)
@@ -93,10 +94,17 @@ public class GlobalExceptionHandler {
         return error(HttpStatus.INTERNAL_SERVER_ERROR, ex.getMessage());
     }
 
+    @ExceptionHandler(org.springframework.web.multipart.MultipartException.class)
+    public ResponseEntity<ApiResponse<Void>> handleMultipart(org.springframework.web.multipart.MultipartException ex, HttpServletRequest req) {
+        log.warn("MultipartException [{}]: {}", req.getRequestURI(), ex.getMessage());
+        return error(HttpStatus.BAD_REQUEST, "Multipart Upload Error: " + ex.getMessage());
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Void>> handleGeneric(Exception ex, HttpServletRequest req) {
         log.error("Unhandled exception at [{}]", req.getRequestURI(), ex);
-        return error(HttpStatus.INTERNAL_SERVER_ERROR, "An unexpected error occurred");
+        String msg = ex.getMessage() != null ? ex.getMessage() : "An unexpected error occurred";
+        return error(HttpStatus.INTERNAL_SERVER_ERROR, msg);
     }
 
     // ── Helper ─────────────────────────────────────────────────────────────

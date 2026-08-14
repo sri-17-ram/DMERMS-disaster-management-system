@@ -6,6 +6,7 @@ import { resourceService } from '../services/resourceService';
 import { useWebSocket } from '../context/WebSocketContext';
 import LiveActivityFeed from '../components/LiveActivityFeed';
 import WeatherPanel from '../components/WeatherPanel';
+import AIEmergencyIntelligenceCard from '../components/AIEmergencyIntelligenceCard';
 import { IconWave, IconShield, IconBox, IconBell, IconMap } from '../components/Icons';
 
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
@@ -115,10 +116,7 @@ const RescueCoordinatorDashboard = () => {
         
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
           <LiveActivityFeed />
-          <div className="glass-card animate-slide-up" style={{ padding: 20, borderLeft: '4px solid #8B5CF6', background: 'var(--bg-panel)' }}>
-            <h3 style={{ fontSize: 14, textTransform: 'uppercase', color: '#8B5CF6', margin: '0 0 12px 0' }}>AI Rescue Insights</h3>
-            <p style={{ fontSize: 13, color: 'var(--text-primary)' }}>Suggested Route: Highway 4 is flooded. Reroute Alpha Team via State Road 9.</p>
-          </div>
+          <AIEmergencyIntelligenceCard />
         </div>
       </div>
     </div>

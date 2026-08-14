@@ -11,16 +11,25 @@ export const getAccessToken = () => accessToken;
 const axiosInstance = axios.create({
     baseURL: API,
     withCredentials: true,
-    headers: { 'Content-Type': 'application/json' },
     timeout: 120000
 });
 
 axiosInstance.interceptors.request.use(config => {
     if (accessToken) {
-        config.headers['Authorization'] = `Bearer ${accessToken}`;
+        if (config.headers?.set) {
+            config.headers.set('Authorization', `Bearer ${accessToken}`);
+        } else {
+            config.headers['Authorization'] = `Bearer ${accessToken}`;
+        }
     }
-    
-    // Check if online. If not, and request is GET, we can let it fail and handle in response error, or just throw.
+    if (config.data instanceof FormData) {
+        if (config.headers?.delete) {
+            config.headers.delete('Content-Type');
+            config.headers.delete('content-type');
+        }
+        delete config.headers['Content-Type'];
+        delete config.headers['content-type'];
+    }
     return config;
 });
 
@@ -35,10 +44,15 @@ const processQueue = (error) => {
 axiosInstance.interceptors.response.use(
     response => {
         // Automatically unpack the new ApiResponse<T> envelope from the backend
-        if (response.data && !(response.data instanceof Blob) && typeof response.data === 'object' && response.data.success !== undefined && response.data.timestamp !== undefined) {
-            // Keep the original response object, but swap the data payload to the inner data
-            // This prevents breaking existing React components expecting response.data to be the actual entity
-            response.data = response.data.data;
+        if (
+            response.data && 
+            !(response.data instanceof Blob) && 
+            typeof response.data === 'object' && 
+            !Array.isArray(response.data) &&
+            response.data.success !== undefined && 
+            'data' in response.data
+        ) {
+            response.data = response.data.data !== null && response.data.data !== undefined ? response.data.data : [];
         }
         return response;
     },

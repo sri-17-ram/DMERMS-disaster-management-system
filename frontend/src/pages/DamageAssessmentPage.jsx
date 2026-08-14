@@ -49,9 +49,7 @@ const DamageAssessmentPage = () => {
 
     setLoading(true);
     try {
-      await api.post('/ai/damage-assessment', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' }
-      });
+      await api.post('/ai/damage-assessment', formData);
       toast.success('Analysis complete!');
       setFile(null);
       setPreview(null);

@@ -17,7 +17,8 @@ const DisasterManagementPage = () => {
                       ? disasterService.getAssigned 
                       : disasterService.getAll;
 
-  const { data: disasters, loading, refetch } = useFetch(fetchMethod);
+  const { data: rawDisasters, loading, refetch } = useFetch(fetchMethod);
+  const disasters = Array.isArray(rawDisasters) ? rawDisasters : (rawDisasters?.data || []);
   const [modal, setModal] = useState(false);
   const [editId, setEditId] = useState(null);
   const [form, setForm] = useState(emptyForm);
@@ -27,12 +28,20 @@ const DisasterManagementPage = () => {
   const handleChange = e => setForm(f => ({ ...f, [e.target.name]: e.target.value }));
 
   const openAdd = () => { setEditId(null); setForm(emptyForm); setModal(true); };
-  const openEdit = (d) => { setEditId(d.id); setForm({ ...d, latitude: d.latitude || '', longitude: d.longitude || '' }); setModal(true); };
+  const openEdit = (d) => { setEditId(d.id); setForm({ ...d, severity: d.severity || d.priority || 'MEDIUM', latitude: d.latitude || '', longitude: d.longitude || '' }); setModal(true); };
 
   const handleSave = async () => {
     setSaving(true);
     try {
-      const payload = { ...form, latitude: form.latitude ? parseFloat(form.latitude) : null, longitude: form.longitude ? parseFloat(form.longitude) : null };
+      const selectedSeverity = form.severity || form.priority || 'MEDIUM';
+      const payload = { 
+        ...form, 
+        priority: selectedSeverity,
+        severity: selectedSeverity,
+        severityScore: selectedSeverity === 'CRITICAL' ? 10 : selectedSeverity === 'HIGH' ? 8 : selectedSeverity === 'MEDIUM' ? 5 : 2,
+        latitude: form.latitude ? parseFloat(form.latitude) : null, 
+        longitude: form.longitude ? parseFloat(form.longitude) : null 
+      };
       if (editId) await disasterService.update(editId, payload);
       else await disasterService.create(payload, user?.userId);
       toast.success(editId ? 'Disaster updated!' : 'Disaster declared!');

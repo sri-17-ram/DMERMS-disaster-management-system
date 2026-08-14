@@ -33,19 +33,8 @@ public class AIAssistantController {
     }
 
     @PostMapping("/situation-report/{incidentId}")
-    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ADMIN', 'DISTRICT_OFFICER', 'RESCUE_TEAM_COORDINATOR', 'RESCUE_TEAM', 'RESCUE_TEAM_COORDINATOR')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ADMIN', 'DISTRICT_OFFICER', 'RESCUE_TEAM_COORDINATOR', 'RESCUE_TEAM')")
     public ResponseEntity<String> generateSituationReport(@PathVariable Long incidentId) {
         return ResponseEntity.ok(aiService.generateSituationReport(incidentId));
-    }
-
-    @PostMapping("/chat")
-    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ADMIN', 'DISTRICT_OFFICER', 'RESCUE_TEAM_COORDINATOR', 'RESCUE_TEAM', 'FIELD_AGENT', 'VOLUNTEER', 'CITIZEN')")
-    public ResponseEntity<String> chat(@RequestBody ChatRequest request) {
-        return ResponseEntity.ok(aiService.answerEmergencyQuestion(request.getMessage()));
-    }
-
-    @Data
-    public static class ChatRequest {
-        private String message;
     }
 }

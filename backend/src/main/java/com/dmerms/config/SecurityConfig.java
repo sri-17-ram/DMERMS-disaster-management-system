@@ -41,6 +41,7 @@ public class SecurityConfig {
                     "/api/auth/**",
                     "/api/v1/auth/**",
                     "/api/weather/**",
+                    "/uploads/**",
                     "/actuator/health",
                     "/ws/**",
                     "/swagger-ui/**",

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { toast } from 'react-toastify';
 import api from '../services/axiosInstance';
+import AIEmergencyIntelligenceCard from '../components/AIEmergencyIntelligenceCard';
 import './AnalyticsDashboard.css';
 
 // Mock simple bar chart since actual chart libraries might fail to install
@@ -91,19 +92,8 @@ const AnalyticsDashboard = () => {
         />
       </div>
 
-      <div className="ai-prediction-panel">
-        <h3>🧠 AI Predictive Analysis</h3>
-        {aiPrediction ? (
-          <pre>{typeof aiPrediction === 'object' ? JSON.stringify(aiPrediction, null, 2) : aiPrediction}</pre>
-        ) : (
-          <div className="ai-loading-container">
-            <span className="ai-loading-spinner"></span>
-            <div className="ai-loading-text">
-              <span className="ai-loading-title">🧠 Generating AI predictive models...</span>
-              <span className="ai-loading-subtitle">Please wait while DMERMS analyzes disaster trends.</span>
-            </div>
-          </div>
-        )}
+      <div style={{ marginTop: 24 }}>
+        <AIEmergencyIntelligenceCard />
       </div>
     </div>
   );

@@ -8,7 +8,6 @@ import ErrorBoundary from './components/ErrorBoundary';
 import RoleGuard from './components/RoleGuard';
 import Sidebar from './components/Sidebar';
 import EmergencyBanner from './components/EmergencyBanner';
-import AIAssistant from './components/AIAssistant';
 import SosFloatingButton from './components/SosFloatingButton';
 import { WebSocketProvider } from './context/WebSocketContext';
 import { NetworkProvider } from './context/NetworkContext';
@@ -37,7 +36,6 @@ const AppLayout = ({ children }) => {
       <div className="main-content">
         <EmergencyBanner />
         {children}
-        <AIAssistant />
         <SosFloatingButton />
       </div>
     </div>

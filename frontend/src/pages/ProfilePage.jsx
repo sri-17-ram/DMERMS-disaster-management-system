@@ -78,7 +78,6 @@ const ProfilePage = () => {
     setUploadProgress(0);
     try {
       const res = await axiosInstance.post('/users/profile-picture', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' },
         onUploadProgress: (evt) => {
           if (evt.total) {
             setUploadProgress(Math.round((evt.loaded * 100) / evt.total));

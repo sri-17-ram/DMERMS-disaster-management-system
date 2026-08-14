@@ -32,16 +32,15 @@ export const routeConfig = [
   { path: '/emergency-alerts', component: 'AlertCenterPage', roles: [ROLES.CITIZEN] },
   { path: '/nearby-disasters', component: 'DisasterManagementPage', roles: [ROLES.VOLUNTEER] },
   
-  { path: '/reports', component: 'IncidentReportPage', roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.DISTRICT_OFFICER, ROLES.RESCUE_TEAM_COORDINATOR, ROLES.FIELD_AGENT] },
+  { path: '/reports', component: 'IncidentReportPage', roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.DISTRICT_OFFICER, ROLES.RESCUE_TEAM_COORDINATOR, ROLES.FIELD_AGENT, ROLES.RESCUE_TEAM, ROLES.VOLUNTEER] },
   { path: '/report-disaster', component: 'IncidentReportPage', roles: [ROLES.CITIZEN] },
   { path: '/request-rescue', component: 'SOSPage', roles: [ROLES.CITIZEN] },
-  { path: '/my-reports', component: 'IncidentReportPage', roles: [ROLES.CITIZEN] },
-  
-  { path: '/ai-assistant', component: 'AIAssistantPage', roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.DISTRICT_OFFICER, ROLES.RESCUE_TEAM_COORDINATOR, ROLES.FIELD_AGENT] },
+  { path: '/ai-intelligence', component: 'AIEmergencyIntelligencePage', roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.DISTRICT_OFFICER, ROLES.RESCUE_TEAM_COORDINATOR, ROLES.FIELD_AGENT] },
+  { path: '/ai-assistant', component: 'AIEmergencyIntelligencePage', roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.DISTRICT_OFFICER, ROLES.RESCUE_TEAM_COORDINATOR, ROLES.FIELD_AGENT] },
   { path: '/notifications', component: 'NotificationCenterPage', roles: Object.values(ROLES) },
   { path: '/admin-notifications', component: 'AdminSendNotificationPage', roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN] },
   { path: '/audit', component: 'AuditPage', roles: [ROLES.SUPER_ADMIN] },
-  { path: '/settings', component: 'SettingsPage', roles: [ROLES.SUPER_ADMIN] },
+  { path: '/settings', component: 'SettingsPage', roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN] },
   
   { path: '/my-tasks', component: 'VolunteerDashboard', roles: [ROLES.FIELD_AGENT] },
   { path: '/assigned-tasks', component: 'VolunteerDashboard', roles: [ROLES.VOLUNTEER] },
